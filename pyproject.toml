@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freqdlbm"
+version = "1.0.0"
+description = "Frequency-domain lattice Boltzmann solver for the QCM response of structured samples"
+readme = "README.md"
+license = { file = "License.txt" }
+requires-python = ">=3.10"
+# Versions used to generate and verify tests/regression/golden.
+dependencies = [
+    "numpy>=1.26",
+    "numba>=0.59",
+    "scipy>=1.11",
+    "lmfit>=1.2",
+]
+
+[project.optional-dependencies]
+jax = ["jax>=0.4.38"]          # CPU; on GPU nodes install the CUDA wheel matching the cluster
+test = ["pytest", "jax[cpu]>=0.4.38"]
+
+[project.scripts]
+freqdlbm = "freqdlbm.cli:main"
+
+[tool.setuptools]
+packages = ["freqdlbm"]
